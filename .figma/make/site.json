@@ -1,0 +1,10 @@
+{
+  "description": "Engage in a fun, timed game where you catch a moving frog that shrinks and speeds up with each catch, challenging your reflexes and precision.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

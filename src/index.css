@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Nunito', system-ui, sans-serif;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 30%, #6ee7b7 60%, #34d399 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar hide */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 9999px; }
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes plusOne {
+  0%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60px) scale(1.4); }
+}
+
+@keyframes frogCatch {
+  0%   { transform: scale(1) rotate(0deg); }
+  30%  { transform: scale(1.35) rotate(-10deg); }
+  60%  { transform: scale(0.85) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes frogIdle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25%  { transform: rotate(-8deg); }
+  75%  { transform: rotate(8deg); }
+}
+
+@keyframes tauntFlash {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(-6deg); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(3deg); }
+  30%  { transform: translate(-50%, -50%) scale(0.97) rotate(-2deg); }
+  45%  { transform: translate(-50%, -50%) scale(1.06) rotate(1deg); }
+  60%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(0deg); }
+}
+
+@keyframes tauntBg {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+}
+
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes gameOverBounce {
+  0%   { opacity: 0; transform: scale(0.6) translateY(30px); }
+  60%  { transform: scale(1.08) translateY(-8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes grassSway {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50%       { transform: rotate(2deg) translateY(-2px); }
+}
+
+@keyframes backgroundLeaf {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes rippleExpand {
+  0%   { transform: scale(0.3); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes lilyFloat {
+  0%, 100% { transform: translate(-50%,-50%) translateY(0px) rotate(var(--rot, 0deg)); }
+  50%       { transform: translate(-50%,-50%) translateY(-5px) rotate(var(--rot, 0deg)); }
+}
+
+.anim-float-in { animation: floatIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+.anim-game-over { animation: gameOverBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+.frog-idle { animation: frogIdle 1.5s ease-in-out infinite; }
+.frog-catch { animation: frogCatch 0.35s ease-out forwards; }
+.timer-danger { animation: timerPulse 0.6s ease-in-out infinite; }
